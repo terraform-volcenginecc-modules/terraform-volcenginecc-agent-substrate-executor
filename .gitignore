@@ -1,0 +1,30 @@
+# Terraform local working directory and cache
+.terraform/
+/.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+
+# AIAC working directory (evidence, audit, validation runs)
+.aiac/
+
+# Local private variables and environment files (deliver only root terraform.tfvars)
+.env
+.env.*
+deployments/*.json
+*.tfvars
+*.tfvars.json
+!terraform.tfvars
+!terraform.tfvars.json
+
+# Python bytecode and local template archives
+__pycache__/
+*.pyc
+/agentkit-inframanager-*.tar.gz
+
+# OS & Editor artifacts
+.DS_Store
+.vscode/
+.idea/
