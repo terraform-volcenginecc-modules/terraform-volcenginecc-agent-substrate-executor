@@ -1,0 +1,104 @@
+{
+  "locals": {
+    "instance_profiles": {
+      "g4i_standard": {
+        "8": ["ecs.g4i.2xlarge"],
+        "16": ["ecs.g4i.4xlarge"],
+        "32": ["ecs.g4i.8xlarge"],
+        "48": ["ecs.g4i.12xlarge"],
+        "64": ["ecs.g4i.16xlarge"],
+        "80": ["ecs.g4i.20xlarge"],
+        "160": ["ecs.g4i.40xlarge"],
+        "240": ["ecs.g4i.60xlarge"]
+      },
+      "g4i_suzhou": {
+        "8": ["ecs.g4i.2xlarge"],
+        "16": ["ecs.g4i.4xlarge"],
+        "32": ["ecs.g4i.8xlarge"],
+        "48": ["ecs.g4i.12xlarge"]
+      },
+      "g3i_8_16_32_48_64_96_120_192_240": {
+        "8": ["ecs.g3i.2xlarge"],
+        "16": ["ecs.g3i.4xlarge"],
+        "32": ["ecs.g3i.8xlarge"],
+        "48": ["ecs.g3i.12xlarge"],
+        "64": ["ecs.g3i.16xlarge"],
+        "96": ["ecs.g3i.24xlarge"],
+        "120": ["ecs.g3i.30xlarge"],
+        "192": ["ecs.g3i.48xlarge"],
+        "240": ["ecs.g3i.60xlarge"]
+      },
+      "g3i_8_16_32_48_64_96": {
+        "8": ["ecs.g3i.2xlarge"],
+        "16": ["ecs.g3i.4xlarge"],
+        "32": ["ecs.g3i.8xlarge"],
+        "48": ["ecs.g3i.12xlarge"],
+        "64": ["ecs.g3i.16xlarge"],
+        "96": ["ecs.g3i.24xlarge"]
+      },
+      "g3i_8_16_32_48_64_96_192": {
+        "8": ["ecs.g3i.2xlarge"],
+        "16": ["ecs.g3i.4xlarge"],
+        "32": ["ecs.g3i.8xlarge"],
+        "48": ["ecs.g3i.12xlarge"],
+        "64": ["ecs.g3i.16xlarge"],
+        "96": ["ecs.g3i.24xlarge"],
+        "192": ["ecs.g3i.48xlarge"]
+      }
+    },
+    "family_regions": {
+      "g4i": {
+        "cn-beijing": {"profile": "g4i_standard", "image_id": "image-ydf193g9cqb6uoeqqqj8", "availability_zones": ["cn-beijing-a", "cn-beijing-d"]},
+        "cn-shanghai": {"profile": "g4i_standard", "image_id": "image-ydeyv75w64m05jldmzkm", "availability_zones": ["cn-shanghai-a", "cn-shanghai-c"]},
+        "cn-beijing2": {"profile": "g4i_standard", "image_id": "image-yde3h5znivak8875ptpr", "availability_zones": ["cn-beijing2-c", "cn-beijing2-d"]},
+        "cn-datong": {"profile": "g4i_standard", "image_id": "image-yddqerp3dj508l7cqa8c", "availability_zones": ["cn-datong-a", "cn-datong-c"]},
+        "cn-wulanchabu": {"profile": "g4i_standard", "image_id": "image-ydi2hmdc5zlt9tryk81l", "availability_zones": ["cn-wulanchabu-a", "cn-wulanchabu-b"]},
+        "cn-suzhou": {"profile": "g4i_suzhou", "image_id": "image-yzwiyoxrzbjuthgqjaeg", "availability_zones": []},
+        "cn-guangzhou": {"profile": "g4i_standard", "image_id": "image-yde62k51a1gfwtwm9be1", "availability_zones": ["cn-guangzhou-a", "cn-guangzhou-b"]},
+        "cn-hongkong": {"profile": "g4i_standard", "image_id": "image-ydghc0itl8ka1e1s6z46", "availability_zones": ["cn-hongkong-b", "cn-hongkong-c"]},
+        "ap-southeast-1": {"profile": "g4i_standard", "image_id": "image-yde3i2v6bwbhccnzezc6", "availability_zones": ["ap-southeast-1b", "ap-southeast-1c"]},
+        "ap-southeast-3": {"profile": "g4i_standard", "image_id": "image-ydqr62audjlcgaewkv2g", "availability_zones": ["ap-southeast-3b", "ap-southeast-3c"]}
+      },
+      "g3i": {
+        "ap-southeast-1": {"profile": "g3i_8_16_32_48_64_96_120_192_240", "image_id": "image-yde3i2v6bwbhccnzezc6", "availability_zones": ["ap-southeast-1b", "ap-southeast-1c"]},
+        "ap-southeast-3": {"profile": "g3i_8_16_32_48_64_96_120_192_240", "image_id": "image-ydqr62audjlcgaewkv2g", "availability_zones": ["ap-southeast-3b", "ap-southeast-3c"]},
+        "cn-beijing": {"profile": "g3i_8_16_32_48_64_96", "image_id": "image-ydf193g9cqb6uoeqqqj8", "availability_zones": ["cn-beijing-a", "cn-beijing-d"]},
+        "cn-beijing-selfdrive": {"profile": "g3i_8_16_32_48_64_96_192", "image_id": "image-yde8oi64oylkt1m0hhp5", "availability_zones": ["cn-beijing-selfdrive-a", "cn-beijing-selfdrive-b"]},
+        "cn-beijing2": {"profile": "g3i_8_16_32_48_64_96_120_192_240", "image_id": "image-yde3h5znivak8875ptpr", "availability_zones": ["cn-beijing2-c", "cn-beijing2-d"]},
+        "cn-datong": {"profile": "g3i_8_16_32_48_64_96_192", "image_id": "image-yddqerp3dj508l7cqa8c", "availability_zones": ["cn-datong-a", "cn-datong-c"]},
+        "cn-guangzhou": {"profile": "g3i_8_16_32_48_64_96", "image_id": "image-yde62k51a1gfwtwm9be1", "availability_zones": ["cn-guangzhou-a", "cn-guangzhou-b"]},
+        "cn-hongkong": {"profile": "g3i_8_16_32_48_64_96_120_192_240", "image_id": "image-ydghc0itl8ka1e1s6z46", "availability_zones": ["cn-hongkong-b", "cn-hongkong-c"]},
+        "cn-shanghai": {"profile": "g3i_8_16_32_48_64_96", "image_id": "image-ydeyv75w64m05jldmzkm", "availability_zones": ["cn-shanghai-a", "cn-shanghai-c"]},
+        "cn-shanghai-autodriving": {"profile": "g3i_8_16_32_48_64_96_192", "image_id": "image-ydtetyyhbf99rmp9j9ls", "availability_zones": ["cn-shanghai-autodriving-a", "cn-shanghai-autodriving-b"]},
+        "cn-wulanchabu": {"profile": "g3i_8_16_32_48_64_96_120_192_240", "image_id": "image-ydi2hmdc5zlt9tryk81l", "availability_zones": ["cn-wulanchabu-a", "cn-wulanchabu-b"]}
+      }
+    },
+    "family_zone_support": {
+      "g4i": {
+        "cn-beijing": [{"zones": ["cn-beijing-a", "cn-beijing-c", "cn-beijing-d", "cn-beijing-e"], "types": ["ecs.g4i.12xlarge", "ecs.g4i.16xlarge", "ecs.g4i.20xlarge", "ecs.g4i.2xlarge", "ecs.g4i.40xlarge", "ecs.g4i.4xlarge", "ecs.g4i.60xlarge", "ecs.g4i.8xlarge"]}],
+        "cn-shanghai": [{"zones": ["cn-shanghai-a", "cn-shanghai-b", "cn-shanghai-c", "cn-shanghai-e"], "types": ["ecs.g4i.12xlarge", "ecs.g4i.16xlarge", "ecs.g4i.20xlarge", "ecs.g4i.2xlarge", "ecs.g4i.40xlarge", "ecs.g4i.4xlarge", "ecs.g4i.60xlarge", "ecs.g4i.8xlarge"]}],
+        "cn-beijing2": [{"zones": ["cn-beijing2-a", "cn-beijing2-c", "cn-beijing2-d"], "types": ["ecs.g4i.12xlarge", "ecs.g4i.16xlarge", "ecs.g4i.20xlarge", "ecs.g4i.2xlarge", "ecs.g4i.40xlarge", "ecs.g4i.4xlarge", "ecs.g4i.60xlarge", "ecs.g4i.8xlarge"]}],
+        "cn-datong": [{"zones": ["cn-datong-c"], "types": ["ecs.g4i.12xlarge", "ecs.g4i.16xlarge", "ecs.g4i.20xlarge", "ecs.g4i.2xlarge", "ecs.g4i.40xlarge", "ecs.g4i.4xlarge", "ecs.g4i.60xlarge", "ecs.g4i.8xlarge"]}],
+        "cn-wulanchabu": [{"zones": ["cn-wulanchabu-a", "cn-wulanchabu-b"], "types": ["ecs.g4i.12xlarge", "ecs.g4i.16xlarge", "ecs.g4i.20xlarge", "ecs.g4i.2xlarge", "ecs.g4i.40xlarge", "ecs.g4i.4xlarge", "ecs.g4i.60xlarge", "ecs.g4i.8xlarge"]}],
+        "cn-suzhou": [{"zones": ["cn-suzhou-a"], "types": ["ecs.g4i.12xlarge", "ecs.g4i.2xlarge", "ecs.g4i.4xlarge", "ecs.g4i.8xlarge"]}],
+        "cn-guangzhou": [{"zones": ["cn-guangzhou-a", "cn-guangzhou-b", "cn-guangzhou-c"], "types": ["ecs.g4i.12xlarge", "ecs.g4i.16xlarge", "ecs.g4i.20xlarge", "ecs.g4i.2xlarge", "ecs.g4i.40xlarge", "ecs.g4i.4xlarge", "ecs.g4i.60xlarge", "ecs.g4i.8xlarge"]}],
+        "cn-hongkong": [{"zones": ["cn-hongkong-a", "cn-hongkong-b", "cn-hongkong-c"], "types": ["ecs.g4i.12xlarge", "ecs.g4i.16xlarge", "ecs.g4i.20xlarge", "ecs.g4i.2xlarge", "ecs.g4i.40xlarge", "ecs.g4i.4xlarge", "ecs.g4i.60xlarge", "ecs.g4i.8xlarge"]}],
+        "ap-southeast-1": [{"zones": ["ap-southeast-1a", "ap-southeast-1b", "ap-southeast-1c"], "types": ["ecs.g4i.12xlarge", "ecs.g4i.16xlarge", "ecs.g4i.20xlarge", "ecs.g4i.2xlarge", "ecs.g4i.40xlarge", "ecs.g4i.4xlarge", "ecs.g4i.60xlarge", "ecs.g4i.8xlarge"]}],
+        "ap-southeast-3": [{"zones": ["ap-southeast-3a", "ap-southeast-3b", "ap-southeast-3c"], "types": ["ecs.g4i.12xlarge", "ecs.g4i.16xlarge", "ecs.g4i.20xlarge", "ecs.g4i.2xlarge", "ecs.g4i.40xlarge", "ecs.g4i.4xlarge", "ecs.g4i.60xlarge", "ecs.g4i.8xlarge"]}]
+      },
+      "g3i": {
+        "ap-southeast-1": [{"zones": ["ap-southeast-1a", "ap-southeast-1b", "ap-southeast-1c"], "types": ["ecs.g3i.12xlarge", "ecs.g3i.16xlarge", "ecs.g3i.24xlarge", "ecs.g3i.2xlarge", "ecs.g3i.30xlarge", "ecs.g3i.48xlarge", "ecs.g3i.4xlarge", "ecs.g3i.60xlarge", "ecs.g3i.8xlarge"]}],
+        "ap-southeast-3": [{"zones": ["ap-southeast-3a", "ap-southeast-3b", "ap-southeast-3c"], "types": ["ecs.g3i.12xlarge", "ecs.g3i.16xlarge", "ecs.g3i.24xlarge", "ecs.g3i.2xlarge", "ecs.g3i.30xlarge", "ecs.g3i.48xlarge", "ecs.g3i.4xlarge", "ecs.g3i.60xlarge", "ecs.g3i.8xlarge"]}],
+        "cn-beijing": [{"zones": ["cn-beijing-a", "cn-beijing-b", "cn-beijing-c", "cn-beijing-d", "cn-beijing-e"], "types": ["ecs.g3i.12xlarge", "ecs.g3i.16xlarge", "ecs.g3i.2xlarge", "ecs.g3i.4xlarge", "ecs.g3i.8xlarge"]}, {"zones": ["cn-beijing-a", "cn-beijing-b", "cn-beijing-c", "cn-beijing-d"], "types": ["ecs.g3i.24xlarge"]}],
+        "cn-beijing-selfdrive": [{"zones": ["cn-beijing-selfdrive-a", "cn-beijing-selfdrive-b"], "types": ["ecs.g3i.12xlarge", "ecs.g3i.16xlarge", "ecs.g3i.24xlarge", "ecs.g3i.2xlarge", "ecs.g3i.48xlarge", "ecs.g3i.4xlarge", "ecs.g3i.8xlarge"]}],
+        "cn-beijing2": [{"zones": ["cn-beijing2-b", "cn-beijing2-c", "cn-beijing2-d"], "types": ["ecs.g3i.12xlarge", "ecs.g3i.16xlarge", "ecs.g3i.2xlarge", "ecs.g3i.30xlarge", "ecs.g3i.4xlarge", "ecs.g3i.60xlarge", "ecs.g3i.8xlarge"]}, {"zones": ["cn-beijing2-c", "cn-beijing2-d"], "types": ["ecs.g3i.24xlarge", "ecs.g3i.48xlarge"]}],
+        "cn-datong": [{"zones": ["cn-datong-a"], "types": ["ecs.g3i.12xlarge", "ecs.g3i.16xlarge", "ecs.g3i.24xlarge", "ecs.g3i.2xlarge", "ecs.g3i.48xlarge", "ecs.g3i.4xlarge", "ecs.g3i.8xlarge"]}],
+        "cn-guangzhou": [{"zones": ["cn-guangzhou-a", "cn-guangzhou-b", "cn-guangzhou-c"], "types": ["ecs.g3i.12xlarge", "ecs.g3i.16xlarge", "ecs.g3i.24xlarge", "ecs.g3i.2xlarge", "ecs.g3i.4xlarge", "ecs.g3i.8xlarge"]}],
+        "cn-hongkong": [{"zones": ["cn-hongkong-a", "cn-hongkong-b"], "types": ["ecs.g3i.12xlarge", "ecs.g3i.16xlarge", "ecs.g3i.24xlarge", "ecs.g3i.2xlarge", "ecs.g3i.30xlarge", "ecs.g3i.48xlarge", "ecs.g3i.4xlarge", "ecs.g3i.60xlarge", "ecs.g3i.8xlarge"]}],
+        "cn-shanghai": [{"zones": ["cn-shanghai-a", "cn-shanghai-b", "cn-shanghai-c", "cn-shanghai-d", "cn-shanghai-e"], "types": ["ecs.g3i.12xlarge", "ecs.g3i.16xlarge", "ecs.g3i.2xlarge", "ecs.g3i.4xlarge", "ecs.g3i.8xlarge"]}, {"zones": ["cn-shanghai-a", "cn-shanghai-b", "cn-shanghai-c", "cn-shanghai-d"], "types": ["ecs.g3i.24xlarge"]}],
+        "cn-shanghai-autodriving": [{"zones": ["cn-shanghai-autodriving-a", "cn-shanghai-autodriving-b"], "types": ["ecs.g3i.12xlarge", "ecs.g3i.16xlarge", "ecs.g3i.24xlarge", "ecs.g3i.2xlarge", "ecs.g3i.48xlarge", "ecs.g3i.4xlarge", "ecs.g3i.8xlarge"]}],
+        "cn-wulanchabu": [{"zones": ["cn-wulanchabu-a", "cn-wulanchabu-b"], "types": ["ecs.g3i.12xlarge", "ecs.g3i.16xlarge", "ecs.g3i.2xlarge", "ecs.g3i.30xlarge", "ecs.g3i.4xlarge", "ecs.g3i.60xlarge", "ecs.g3i.8xlarge"]}, {"zones": ["cn-wulanchabu-a"], "types": ["ecs.g3i.24xlarge", "ecs.g3i.48xlarge"]}]
+      }
+    }
+  }
+}
