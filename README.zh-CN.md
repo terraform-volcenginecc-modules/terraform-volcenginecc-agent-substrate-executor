@@ -249,7 +249,7 @@ InfraManager 是火山引擎提供的 Terraform 托管工作台，更多产品�
 部署前请确认目标账号已开通 VKE、ECS、VPC、NAT/EIP、IAM、TOS 服务及 VKE 服务关联角色，并准备 InfraManager 执行委托角色：
 
 1. 在 **访问控制 > 角色** 创建服务角色（例如 `AgentKitInfraManagerExecutionRole`），可信服务选择 **基础设施管理器（IaC 工作台）**，授信策略使用下方第一段 JSON。
-2. 在 **访问控制 > 权限策略** 创建一份自定义策略，粘贴第二段 JSON，保存后绑定到该角色（如始终使用复用网络或复用 TOS 桶模式，可按最小权限原则裁减对应的 VPC/子网或 TOS 桶创建与删除动作）。
+2. 在 **访问控制 > 权限策略** 创建一份自定义策略，粘贴第二段 JSON，保存后绑定到该角色。该策略允许对所列六个服务的全部资源执行所有操作。
 3. 创建资源栈时，在 **委托角色** 中选择该角色，操作参见 [创建资源栈](https://docs.volcengine.com/docs/infrastructure-management/create-a-resource-stack?lang=zh)。
 
 若后续在本地或跳板机运行只读辅助脚本，调用凭证还需具备以下只读权限：`scripts/verify_bootstrap.py` 需具备 `vke:ForwardKubernetesApi` 及目标集群 Kubernetes 只读 RBAC；`scripts/preflight_check.py` 需具备 `ecs:DescribeInstanceTypes`、`ecs:DescribeAvailableResource`、`vke:ListSupportedResourceTypes`、`vke:ListSupportedImages`、`vke:ListSupportedAddons`（校验 EFS 接入点时另需 `sts:GetCallerIdentity` 与 `efs:DescribeAccessPoints`）。
@@ -276,29 +276,12 @@ InfraManager 是火山引擎提供的 Terraform 托管工作台，更多产品�
     {
       "Effect": "Allow",
       "Action": [
-        "cloudcontrol:CreateResource", "cloudcontrol:DeleteResource", "cloudcontrol:GetResource",
-        "cloudcontrol:GetTask", "cloudcontrol:ListResources", "cloudcontrol:UpdateResource",
-        "ecs:DescribeImageSharePermission", "ecs:DescribeImages",
-        "iam:AttachRolePolicy", "iam:CreatePolicy", "iam:CreateRole", "iam:DeletePolicy",
-        "iam:DeleteRole", "iam:DetachRolePolicy", "iam:GetPolicy", "iam:GetRole",
-        "iam:ListAttachedRolePolicies", "iam:ListEntitiesForPolicy", "iam:TagResources",
-        "iam:UntagResources", "iam:UpdatePolicy", "iam:UpdateRole",
-        "tos:CreateBucket", "tos:DeleteBucket", "tos:DeleteBucketPolicy", "tos:GetBucketACL",
-        "tos:GetBucketLifecycle", "tos:GetBucketObjectLock", "tos:GetBucketPolicy",
-        "tos:GetBucketTagging", "tos:GetBucketVersioning", "tos:GetObject", "tos:HeadBucket",
-        "tos:ListBuckets", "tos:PutBucketACL", "tos:PutBucketLifecycle",
-        "tos:PutBucketObjectLock", "tos:PutBucketPolicy", "tos:PutBucketStorageClass",
-        "tos:PutBucketTagging", "tos:PutBucketVersioning",
-        "vke:CreateAddon", "vke:CreateCluster", "vke:CreateNodePool", "vke:DeleteAddon",
-        "vke:DeleteCluster", "vke:DeleteNodePool", "vke:ListAddons", "vke:ListClusters",
-        "vke:ListNodePools", "vke:TagResources", "vke:UntagResources", "vke:UpdateAddonConfig",
-        "vke:UpdateAddonVersion", "vke:UpdateClusterConfig", "vke:UpdateNodePoolConfig",
-        "vpc:AssociateVpcCidrBlock", "vpc:AssociateVpcUserCidrBlock", "vpc:CreateSubnet",
-        "vpc:CreateVpc", "vpc:DeleteSubnet", "vpc:DeleteVpc", "vpc:DescribeSubnetAttributes",
-        "vpc:DescribeSubnets", "vpc:DescribeVpcAttributes", "vpc:DescribeVpcs",
-        "vpc:DisassociateVpcCidrBlock", "vpc:DisassociateVpcUserCidrBlock",
-        "vpc:ModifySubnetAttributes", "vpc:ModifyVpcAttributes", "vpc:TagResources",
-        "vpc:UntagResources"
+        "cloudcontrol:*",
+        "ecs:*",
+        "iam:*",
+        "tos:*",
+        "vke:*",
+        "vpc:*"
       ],
       "Resource": ["*"]
     }
