@@ -249,7 +249,7 @@ The template requires `volcengine/volcenginecc >= 0.0.81`. If you package a cust
 Before deployment, confirm that VKE, ECS, VPC, NAT/EIP, IAM, TOS, and the VKE service-linked role are enabled in your account, then prepare an InfraManager delegated execution role:
 
 1. In **IAM > Roles**, create a service role such as `AgentKitInfraManagerExecutionRole`. Select **InfraManager** as the trusted service and use the first JSON block below for the trust policy.
-2. In **IAM > Policies**, create one custom policy, paste the second JSON block, save it, and attach it to the role (if you only reuse existing VPCs or TOS buckets, you may trim the corresponding VPC/subnet or bucket create/delete actions under least privilege).
+2. In **IAM > Policies**, create one custom policy, paste the second JSON block, save it, and attach it to the role. This policy allows all actions on all resources in the six listed services.
 3. Select this role as the **delegated role** when creating the stack. See [Create a stack](https://docs.volcengine.com/docs/infrastructure-management/create-a-resource-stack?lang=en).
 
 If you run the read-only helper scripts from a local workstation or bastion host, the calling credentials also require read-only permissions: `scripts/verify_bootstrap.py` needs `vke:ForwardKubernetesApi` and read-only Kubernetes RBAC on the target cluster; `scripts/preflight_check.py` needs `ecs:DescribeInstanceTypes`, `ecs:DescribeAvailableResource`, `vke:ListSupportedResourceTypes`, `vke:ListSupportedImages`, and `vke:ListSupportedAddons` (plus `sts:GetCallerIdentity` and `efs:DescribeAccessPoints` when checking EFS access points).
@@ -276,29 +276,12 @@ If you run the read-only helper scripts from a local workstation or bastion host
     {
       "Effect": "Allow",
       "Action": [
-        "cloudcontrol:CreateResource", "cloudcontrol:DeleteResource", "cloudcontrol:GetResource",
-        "cloudcontrol:GetTask", "cloudcontrol:ListResources", "cloudcontrol:UpdateResource",
-        "ecs:DescribeImageSharePermission", "ecs:DescribeImages",
-        "iam:AttachRolePolicy", "iam:CreatePolicy", "iam:CreateRole", "iam:DeletePolicy",
-        "iam:DeleteRole", "iam:DetachRolePolicy", "iam:GetPolicy", "iam:GetRole",
-        "iam:ListAttachedRolePolicies", "iam:ListEntitiesForPolicy", "iam:TagResources",
-        "iam:UntagResources", "iam:UpdatePolicy", "iam:UpdateRole",
-        "tos:CreateBucket", "tos:DeleteBucket", "tos:DeleteBucketPolicy", "tos:GetBucketACL",
-        "tos:GetBucketLifecycle", "tos:GetBucketObjectLock", "tos:GetBucketPolicy",
-        "tos:GetBucketTagging", "tos:GetBucketVersioning", "tos:GetObject", "tos:HeadBucket",
-        "tos:ListBuckets", "tos:PutBucketACL", "tos:PutBucketLifecycle",
-        "tos:PutBucketObjectLock", "tos:PutBucketPolicy", "tos:PutBucketStorageClass",
-        "tos:PutBucketTagging", "tos:PutBucketVersioning",
-        "vke:CreateAddon", "vke:CreateCluster", "vke:CreateNodePool", "vke:DeleteAddon",
-        "vke:DeleteCluster", "vke:DeleteNodePool", "vke:ListAddons", "vke:ListClusters",
-        "vke:ListNodePools", "vke:TagResources", "vke:UntagResources", "vke:UpdateAddonConfig",
-        "vke:UpdateAddonVersion", "vke:UpdateClusterConfig", "vke:UpdateNodePoolConfig",
-        "vpc:AssociateVpcCidrBlock", "vpc:AssociateVpcUserCidrBlock", "vpc:CreateSubnet",
-        "vpc:CreateVpc", "vpc:DeleteSubnet", "vpc:DeleteVpc", "vpc:DescribeSubnetAttributes",
-        "vpc:DescribeSubnets", "vpc:DescribeVpcAttributes", "vpc:DescribeVpcs",
-        "vpc:DisassociateVpcCidrBlock", "vpc:DisassociateVpcUserCidrBlock",
-        "vpc:ModifySubnetAttributes", "vpc:ModifyVpcAttributes", "vpc:TagResources",
-        "vpc:UntagResources"
+        "cloudcontrol:*",
+        "ecs:*",
+        "iam:*",
+        "tos:*",
+        "vke:*",
+        "vpc:*"
       ],
       "Resource": ["*"]
     }
